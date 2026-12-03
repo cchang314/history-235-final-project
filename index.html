@@ -14,21 +14,27 @@
   <nav class="site-nav">
     <a class="brand" href="index.html">Penicillin</a>
     <ul class="nav-links">
-      <li><a href="pages/page-1.html">Page 1</a></li>
+      <li><a href="pages/page-1.html">London, 1876</a></li>
       <li><a href="pages/page-2.html">Page 2</a></li>
       <li><a href="pages/page-3.html">Page 3</a></li>
       <li><a href="pages/page-4.html">Page 4</a></li>
       <li><a href="pages/page-5.html">Page 5</a></li>
+      <li><a href="pages/bibliography.html">Bibliography</a></li>
     </ul>
   </nav>
 
   <header class="hero">
-    <svg class="hero-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg class="hero-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
       <!-- Penicillium colonies whose size and edges slowly morph. Colors live in #colony below. -->
       <defs>
         <radialGradient id="hero-bg-fill" cx="50%" cy="50%" r="75%">
           <stop offset="0" stop-color="#11292d"/>
           <stop offset="1" stop-color="#040a0c"/>
+        </radialGradient>
+        <radialGradient id="dish-glow-fill">
+          <stop offset="0" stop-color="#7ff3ff" stop-opacity=".85"/>
+          <stop offset=".5" stop-color="#5fd6c4" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#5fd6c4" stop-opacity="0"/>
         </radialGradient>
         <g id="colony">
           <circle r="95" fill="#8a918c"/>
@@ -103,65 +109,105 @@
         </filter>
       </defs>
       <rect width="1600" height="900" fill="url(#hero-bg-fill)"/>
-      <g opacity=".75">
-        <g transform="translate(230 200) scale(1.3)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="23s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge1)"/>
-            <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+      <!-- Small decorative colonies (not clickable) -->
+      <g class="deco" opacity=".55">
+        <g transform="translate(560 110) scale(0.3)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="17s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge7)"/></g></g>
+        <g transform="translate(1095 115) scale(0.22)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="22s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge8)"/></g></g>
+        <g transform="translate(1545 320) scale(0.34)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="19s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge6)"/></g></g>
+        <g transform="translate(55 400) scale(0.4)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="24s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge7)"/></g></g>
+        <g transform="translate(470 845) scale(0.28)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="16s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge8)"/></g></g>
+        <g transform="translate(1090 830) scale(0.36)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="21s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge6)"/></g></g>
+        <g transform="translate(1580 870) scale(0.24)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="18s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge7)"/></g></g>
+        <g transform="translate(1000 215) scale(0.18)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="15s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge8)"/></g></g>
+        <g transform="translate(330 520) scale(0.16)"><g><animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="20s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#colony" filter="url(#edge6)"/></g></g>
+      </g>
+      <!-- Clickable dishes: one per page. Edit href and the label text to rename. -->
+      <g class="dishes">
+        <a class="dish" href="pages/page-1.html" aria-label="London, 1876">
+          <g transform="translate(300 240)">
+            <g class="dish-body">
+              <circle class="dish-glow" r="190" fill="url(#dish-glow-fill)"/>
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1;1.08;0.95;1" dur="23s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+                <use href="#colony" filter="url(#edge1)"/>
+                <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+              </g>
+              <text class="dish-label" y="11" text-anchor="middle">London, 1876</text>
+            </g>
           </g>
-        </g>
-        <g transform="translate(1380 690) scale(1.5)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="27s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge2)"/>
-            <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+        </a>
+        <a class="dish" href="pages/page-2.html" aria-label="Page 2">
+          <g transform="translate(1300 240)">
+            <g class="dish-body">
+              <circle class="dish-glow" r="190" fill="url(#dish-glow-fill)"/>
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1;1.08;0.95;1" dur="27s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+                <use href="#colony" filter="url(#edge2)"/>
+                <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+              </g>
+              <text class="dish-label" y="11" text-anchor="middle">Page 2</text>
+            </g>
           </g>
-        </g>
-        <g transform="translate(1300 150) scale(0.8)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="21s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge3)"/>
+        </a>
+        <a class="dish" href="pages/page-3.html" aria-label="Page 3">
+          <g transform="translate(1400 660)">
+            <g class="dish-body">
+              <circle class="dish-glow" r="190" fill="url(#dish-glow-fill)"/>
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1;1.08;0.95;1" dur="21s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+                <use href="#colony" filter="url(#edge3)"/>
+                <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+              </g>
+              <text class="dish-label" y="11" text-anchor="middle">Page 3</text>
+            </g>
           </g>
-        </g>
-        <g transform="translate(120 760) scale(0.9)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="25s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge4)"/>
+        </a>
+        <a class="dish" href="pages/page-4.html" aria-label="Page 4">
+          <g transform="translate(800 760)">
+            <g class="dish-body">
+              <circle class="dish-glow" r="190" fill="url(#dish-glow-fill)"/>
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1;1.08;0.95;1" dur="25s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+                <use href="#colony" filter="url(#edge4)"/>
+                <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+              </g>
+              <text class="dish-label" y="11" text-anchor="middle">Page 4</text>
+            </g>
           </g>
-        </g>
-        <g transform="translate(720 830) scale(0.55)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="19s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge5)"/>
-            <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+        </a>
+        <a class="dish" href="pages/page-5.html" aria-label="Page 5">
+          <g transform="translate(200 660)">
+            <g class="dish-body">
+              <circle class="dish-glow" r="190" fill="url(#dish-glow-fill)"/>
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1;1.08;0.95;1" dur="19s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+                <use href="#colony" filter="url(#edge5)"/>
+                <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+              </g>
+              <text class="dish-label" y="11" text-anchor="middle">Page 5</text>
+            </g>
           </g>
-        </g>
-        <g transform="translate(900 80) scale(0.45)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="22s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge6)"/>
+        </a>
+        <a class="dish" href="pages/bibliography.html" aria-label="Bibliography">
+          <g transform="translate(820 145) scale(.6)">
+            <g class="dish-body">
+              <circle class="dish-glow" r="190" fill="url(#dish-glow-fill)"/>
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="20s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+                <use href="#colony" filter="url(#edge6)"/>
+                <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+              </g>
+              <text class="dish-label bib-label" y="14" text-anchor="middle">Bibliography</text>
+            </g>
           </g>
-        </g>
-        <g transform="translate(1560 420) scale(0.6)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="24s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge7)"/>
-          </g>
-        </g>
-        <g transform="translate(500 500) scale(0.32)">
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="18s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-            <use href="#colony" filter="url(#edge8)"/>
-          </g>
-        </g>
+        </a>
       </g>
     </svg>
 
     <div class="hero-content">
       <h1 class="hero-title">Penicillin</h1>
       <p class="hero-subtitle">History 235 &middot; Group Research Project</p>
-      <a class="hero-cta" href="pages/page-1.html">Explore our research &rarr;</a>
+      <p class="hero-hint">Explore the research by clicking around on the petri dishes</p>
     </div>
   </header>
 
