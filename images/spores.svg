@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <!-- Penicillium under the microscope: brush-shaped conidiophores ("penicillus" = little paintbrush) -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#0f3b33"/>
+      <stop offset="1" stop-color="#020b0a"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#d9f5c8"/>
+      <stop offset=".7" stop-color="#7fc29a"/>
+      <stop offset="1" stop-color="#1b5a4c"/>
+    </radialGradient>
+    <clipPath id="lens"><circle cx="200" cy="250" r="175"/></clipPath>
+    <g id="brush" stroke="#1d4d2e" stroke-width="3" stroke-linecap="round" fill="#2f7a46">
+      <line x1="0" y1="0" x2="0" y2="-120" fill="none"/>
+      <line x1="0" y1="-120" x2="-15" y2="-140" fill="none"/>
+      <line x1="0" y1="-120" x2="0" y2="-145" fill="none"/>
+      <line x1="0" y1="-120" x2="15" y2="-140" fill="none"/>
+      <g stroke-width="1.5">
+        <circle cx="-18" cy="-150" r="4.5"/><circle cx="-21" cy="-159" r="4.5"/><circle cx="-24" cy="-168" r="4.5"/><circle cx="-27" cy="-177" r="4.5"/><circle cx="-30" cy="-186" r="4.5"/>
+        <circle cx="0" cy="-155" r="4.5"/><circle cx="0" cy="-164" r="4.5"/><circle cx="0" cy="-173" r="4.5"/><circle cx="0" cy="-182" r="4.5"/><circle cx="0" cy="-191" r="4.5"/>
+        <circle cx="18" cy="-150" r="4.5"/><circle cx="21" cy="-159" r="4.5"/><circle cx="24" cy="-168" r="4.5"/><circle cx="27" cy="-177" r="4.5"/><circle cx="30" cy="-186" r="4.5"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <circle cx="200" cy="250" r="182" fill="none" stroke="#000" stroke-width="14" stroke-opacity=".6"/>
+  <g clip-path="url(#lens)">
+    <circle cx="200" cy="250" r="175" fill="url(#field)"/>
+    <use href="#brush" transform="translate(190 420) rotate(-6)"/>
+    <use href="#brush" transform="translate(110 410) rotate(-24) scale(.85)"/>
+    <use href="#brush" transform="translate(290 430) rotate(18) scale(.95)"/>
+    <use href="#brush" transform="translate(240 300) rotate(35) scale(.6)" opacity=".7"/>
+    <use href="#brush" transform="translate(150 300) rotate(-40) scale(.55)" opacity=".6"/>
+    <g fill="#2f7a46" opacity=".45">
+      <circle cx="90" cy="150" r="4"/><circle cx="310" cy="170" r="4"/><circle cx="270" cy="120" r="3.5"/>
+      <circle cx="140" cy="110" r="3.5"/><circle cx="330" cy="260" r="4"/><circle cx="70" cy="260" r="3.5"/>
+    </g>
+  </g>
+</svg>

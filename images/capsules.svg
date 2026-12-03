@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <!-- Scattered antibiotic capsules -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1d4a"/>
+      <stop offset="1" stop-color="#1c7a8c"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="cap">
+      <rect x="-42" y="-15" width="84" height="30" rx="15" fill="#f8f4ee"/>
+      <path d="M0,-15 H27 A15,15 0 0 1 27,15 H0 Z" fill="currentColor"/>
+      <rect x="-42" y="-15" width="84" height="30" rx="15" fill="url(#shine)"/>
+    </g>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <use href="#cap" color="#e3365f" transform="translate(110 90) rotate(-25)"/>
+  <use href="#cap" color="#f5a623" transform="translate(280 70) rotate(40)"/>
+  <use href="#cap" color="#e3365f" transform="translate(220 170) rotate(10) scale(1.2)"/>
+  <use href="#cap" color="#5bc0eb" transform="translate(80 220) rotate(70)"/>
+  <use href="#cap" color="#f5a623" transform="translate(320 240) rotate(-60)"/>
+  <use href="#cap" color="#e3365f" transform="translate(170 290) rotate(-15) scale(1.35)"/>
+  <use href="#cap" color="#5bc0eb" transform="translate(300 360) rotate(25)"/>
+  <use href="#cap" color="#e3365f" transform="translate(90 380) rotate(-45)"/>
+  <use href="#cap" color="#f5a623" transform="translate(200 440) rotate(80)"/>
+  <use href="#cap" color="#e3365f" transform="translate(350 460) rotate(-20) scale(.8)"/>
+</svg>

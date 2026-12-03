@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penicillin | History 235 Final Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html">Penicillin</a>
+    <ul class="nav-links">
+      <li><a href="pages/page-1.html">Page 1</a></li>
+      <li><a href="pages/page-2.html">Page 2</a></li>
+      <li><a href="pages/page-3.html">Page 3</a></li>
+      <li><a href="pages/page-4.html">Page 4</a></li>
+      <li><a href="pages/page-5.html">Page 5</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <svg class="hero-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <!-- Penicillium colonies whose size and edges slowly morph. Colors live in #colony below. -->
+      <defs>
+        <radialGradient id="hero-bg-fill" cx="50%" cy="50%" r="75%">
+          <stop offset="0" stop-color="#11292d"/>
+          <stop offset="1" stop-color="#040a0c"/>
+        </radialGradient>
+        <g id="colony">
+          <circle r="95" fill="#8a918c"/>
+          <circle r="82" fill="#4d8676"/>
+          <circle r="62" fill="#2a6764"/>
+          <circle r="42" fill="#1c5058"/>
+          <circle r="22" fill="#33776a"/>
+        </g>
+        <filter id="edge1" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="17s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="11s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+        <filter id="edge2" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="3">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="19s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="13s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+        <filter id="edge3" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="21">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="15s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="9s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+        <filter id="edge4" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="14">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="18s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="12s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+        <filter id="edge5" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="5">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="14s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="10s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+        <filter id="edge6" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="30">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="16s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="8s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+        <filter id="edge7" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="17">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="20s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="14s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+        <filter id="edge8" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11">
+            <animate attributeName="baseFrequency" values="0.045;0.062;0.036;0.045" dur="13s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="28">
+            <animate attributeName="scale" values="26;42;22;26" dur="9s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          </feDisplacementMap>
+        </filter>
+      </defs>
+      <rect width="1600" height="900" fill="url(#hero-bg-fill)"/>
+      <g opacity=".75">
+        <g transform="translate(230 200) scale(1.3)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="23s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge1)"/>
+            <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+          </g>
+        </g>
+        <g transform="translate(1380 690) scale(1.5)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="27s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge2)"/>
+            <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+          </g>
+        </g>
+        <g transform="translate(1300 150) scale(0.8)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="21s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge3)"/>
+          </g>
+        </g>
+        <g transform="translate(120 760) scale(0.9)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="25s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge4)"/>
+          </g>
+        </g>
+        <g transform="translate(720 830) scale(0.55)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="19s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge5)"/>
+            <g fill="#c9a440"><circle cx="-10" cy="-10" r="6"/><circle cx="15" cy="12" r="4.5"/><circle cx="-22" cy="20" r="3.5"/></g>
+          </g>
+        </g>
+        <g transform="translate(900 80) scale(0.45)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="22s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge6)"/>
+          </g>
+        </g>
+        <g transform="translate(1560 420) scale(0.6)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="24s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge7)"/>
+          </g>
+        </g>
+        <g transform="translate(500 500) scale(0.32)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.1;0.94;1" dur="18s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+            <use href="#colony" filter="url(#edge8)"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Penicillin</h1>
+      <p class="hero-subtitle">History 235 &middot; Group Research Project</p>
+      <a class="hero-cta" href="pages/page-1.html">Explore our research &rarr;</a>
+    </div>
+  </header>
+
+  <script>
+    // Respect users who prefer reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('.hero-bg').pauseAnimations();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <!-- Stylized penicillin core: beta-lactam ring fused to a thiazolidine ring -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a0b4a"/>
+      <stop offset=".6" stop-color="#6b1466"/>
+      <stop offset="1" stop-color="#b8325a"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2">
+    <polygon points="60,60 90,43 120,60 120,95 90,112 60,95"/>
+    <polygon points="300,400 330,383 360,400 360,435 330,452 300,435"/>
+    <polygon points="320,70 345,56 370,70 370,99 345,113 320,99"/>
+    <polygon points="40,420 62,407 84,420 84,445 62,458 40,445"/>
+  </g>
+  <g filter="url(#glow)" stroke="#7ff3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polygon points="150,240 200,240 200,290 150,290"/>
+    <polyline points="200,240 245,212 285,248 268,300 200,290"/>
+    <line x1="150" y1="290" x2="118" y2="325"/>
+    <line x1="160" y1="296" x2="128" y2="331"/>
+    <line x1="150" y1="240" x2="118" y2="205"/>
+    <line x1="104" y1="196" x2="78" y2="168"/>
+    <line x1="78" y1="168" x2="82" y2="128"/>
+    <line x1="68" y1="168" x2="72" y2="128"/>
+    <line x1="78" y1="168" x2="42" y2="182"/>
+    <line x1="285" y1="248" x2="325" y2="228"/>
+    <line x1="285" y1="248" x2="320" y2="275"/>
+    <line x1="268" y1="300" x2="290" y2="342"/>
+  </g>
+  <g fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="middle">
+    <text x="245" y="200">S</text>
+    <text x="212" y="314">N</text>
+    <text x="108" y="345">O</text>
+    <text x="104" y="210">NH</text>
+    <text x="78" y="118">O</text>
+    <text x="30" y="192">R</text>
+    <text x="308" y="366">COOH</text>
+  </g>
+  <text x="200" y="455" fill="#ffffff" fill-opacity=".55" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="4" text-anchor="middle">C16H18N2O4S</text>
+</svg>
