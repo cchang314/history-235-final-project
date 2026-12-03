@@ -8,6 +8,113 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ===== Styles used only on this page ===== */
+    .prose { max-width: 68ch; margin: 0 auto; width: 100%; }
+    .prose p { color: rgba(255, 255, 255, .86); font-size: 1.05rem; line-height: 1.75; }
+    .prose p + p { margin-top: 1.1rem; }
+    .prose h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .prose em { color: #fff; }
+
+    .fits {
+      max-width: 68ch; margin: 0 auto; width: 100%;
+      border-left: 4px solid var(--accent);
+      background: rgba(127, 243, 255, .06);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.1rem 1.4rem;
+      color: rgba(255, 255, 255, .9);
+    }
+    .byline { color: var(--muted); margin-top: .6rem; font-size: .95rem; }
+
+    /* --- Interactive 1: tray of tubes --- */
+    .tray-wrap { max-width: 820px; margin: 0 auto; width: 100%; }
+    .tray-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; margin-bottom: 1rem; }
+    .tray-head h3 { font-size: 1.15rem; }
+    .tray-controls { display: flex; gap: .5rem; }
+    .btn {
+      font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
+      border-radius: 999px; padding: .5rem 1.1rem; border: 1px solid rgba(255,255,255,.25);
+      background: transparent; color: #fff; transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: rgba(255,255,255,.1); transform: translateY(-1px); }
+    .btn.primary { background: #fff; color: #0a0a0a; border-color: #fff; }
+    .btn.primary:hover { background: #dffbff; }
+    .btn:disabled { opacity: .4; cursor: default; transform: none; }
+
+    .tray {
+      display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px;
+      padding: 1.1rem; border-radius: var(--radius);
+      background: linear-gradient(#1a1d28, #12141c);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .tube {
+      position: relative; aspect-ratio: 1 / 2.6; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,.35); border-top: none;
+      border-radius: 0 0 999px 999px; overflow: hidden;
+      background: rgba(255,255,255,.04); padding: 0;
+      transition: transform .15s, box-shadow .2s;
+    }
+    .tube:hover, .tube:focus-visible { transform: translateY(-3px); box-shadow: 0 0 12px rgba(127,243,255,.5); outline: none; }
+    .tube.selected { box-shadow: 0 0 0 2px var(--accent), 0 0 14px rgba(127,243,255,.6); }
+    .tube::before { /* the liquid */
+      content: ""; position: absolute; inset: 30% 0 0 0;
+      background: rgba(210, 225, 230, .18); transition: background 1.2s ease;
+    }
+    .tube::after { /* a mat of mold on top */
+      content: ""; position: absolute; left: 0; right: 0; top: 30%; height: 0;
+      background: #3f8f6b; transition: height 1.2s ease;
+    }
+    .tube.cloudy::before { background: rgba(225, 222, 205, .75); }
+    .tube.pigment::before { background: rgba(214, 160, 52, .85); }
+    .tube.mold::before { background: rgba(225, 222, 205, .35); }
+    .tube.mold::after { height: 16%; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .9rem; font-size: .88rem; color: var(--muted); }
+    .legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+    .legend .l-clear::before { background: rgba(210,225,230,.18); border: 1px solid rgba(255,255,255,.35); }
+    .legend .l-cloudy::before { background: rgba(225,222,205,.75); }
+    .legend .l-pigment::before { background: rgba(214,160,52,.85); }
+    .legend .l-mold::before { background: #3f8f6b; }
+    .legend b { color: #fff; font-weight: 600; }
+
+    .tube-note {
+      margin-top: 1rem; padding: 1rem 1.2rem; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid rgba(255,255,255,.08);
+      min-height: 4.5rem; color: rgba(255,255,255,.88);
+    }
+    .tube-note .kicker { display: block; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+    .caption { margin-top: .7rem; font-size: .82rem; color: var(--muted); font-style: italic; }
+
+    /* --- Interactive 2: close reading --- */
+    .reading { max-width: 68ch; margin: 0 auto; width: 100%; }
+    .reading blockquote {
+      font-size: clamp(1.15rem, 2.3vw, 1.45rem); line-height: 1.7; font-weight: 500;
+      padding: 1.4rem 1.6rem; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid rgba(255,255,255,.08);
+    }
+    .mark {
+      font: inherit; color: inherit; cursor: pointer; padding: 0 .15em;
+      border: none; border-bottom: 2px solid var(--accent);
+      background: rgba(127,243,255,.12); border-radius: 4px 4px 0 0;
+      transition: background .2s, color .2s;
+    }
+    .mark:hover, .mark:focus-visible { background: rgba(127,243,255,.3); outline: none; }
+    .mark.active { background: var(--accent); color: #0a0a0a; }
+    .reading .cite { display: block; margin-top: .6rem; font-size: .85rem; color: var(--muted); }
+    .reading-note {
+      margin-top: 1rem; padding: 1rem 1.2rem; border-radius: var(--radius);
+      border: 1px dashed rgba(127,243,255,.35); color: rgba(255,255,255,.88); min-height: 4rem;
+    }
+
+    .sources-card h2 { font-size: 1.1rem; }
+    .sources-card ul { list-style: none; display: grid; gap: .6rem; font-size: .9rem; color: rgba(255,255,255,.8); }
+    .sources-card li { padding-left: 1.4rem; text-indent: -1.4rem; }
+    .sources-card a { color: var(--accent); word-break: break-all; }
+
+    @media (max-width: 720px) {
+      .tray { grid-template-columns: repeat(10, 1fr); }
+    }
+  </style>
 </head>
 <body>
 
@@ -26,25 +133,87 @@
   <header class="page-banner">
     <p class="eyebrow">Part 1</p>
     <h1>London, 1876</h1>
-    <p>Replace this line with a one-sentence summary of what this page covers.</p>
+    <p>Before it was a medicine, <em>Penicillium</em> was a contaminant.</p>
+    <p class="byline">By Paulina</p>
   </header>
 
   <main class="content">
 
-    <!-- ===== NOTES: paste your notes below ===== -->
-    <section class="section" id="notes">
-      <h2>Notes</h2>
-      <div class="card placeholder">
-        Notes coming soon.
-      </div>
+    <p class="fits">Half a century before Fleming, a physicist watched <em>Penicillium</em> kill bacteria and saw only a problem. His encounter shows that noticing an effect and recognizing a medicine are two separate historical events, and that the first recorded meeting between mold and bacteria was a two-sided contest.</p>
+
+    <section class="prose">
+      <h2>A nuisance in the tubes</h2>
+      <p>In January 1876, the physicist John Tyndall told the Royal Society that <em>Penicillium</em> had taken over test tubes in his laboratory at the Royal Institution in London, and that the bacteria beneath it had died off (Tyndall, 1876, pp. 27, 34). With hindsight, this looks like a missed discovery of penicillin. But Tyndall was not looking for a medicine. He was trying to prove that life does not arise from nonliving matter, and to him the mold was a nuisance.</p>
+      <p>British doctors in the 1870s still disagreed about what caused disease. Tyndall quotes the <em>British Medical Journal</em> saying researchers were "even yet at variance" over whether germs could arise from nothing (Tyndall, 1876, p. 29). Many relied on a "seed and soil" model, in which a germ caused disease only in the right conditions (Worboys, 2000, as cited in Hays, 2002, pp. 620–621), and Tyndall compared bacteria in his infusions to cress sprouting from seeds in a flower-pot (Tyndall, 1876, p. 47). His opponent, Henry Charlton Bastian, argued that bacteria could arise spontaneously, and that microbes in sick patients were an effect of illness rather than its cause (Strick, 2000, pp. 15, 26–27).</p>
     </section>
 
-    <!-- ===== REPORTS: paste your report(s) below. Copy the <div class="card"> block for each extra report. ===== -->
-    <section class="section" id="reports">
-      <h2>Reports</h2>
-      <div class="card placeholder">
-        Report coming soon.
+    <section class="prose">
+      <h2>When the mold got in</h2>
+      <p>That made mold dangerous to Tyndall's argument. The question was never whether it killed bacteria, but how it got into tubes that were supposed to be sealed. If he could not explain it as contamination, it would look like life appearing from nothing. When mold grew in a sealed rabbit infusion, he asked whether "this, then, [is] a case of spontaneous generation," before blaming cement that had loosened during boiling (Tyndall, 1876, p. 39). He admitted that overlooking a few patches of mold would have produced three false cases of "spontaneous generation" (p. 49).</p>
+      <p>Much of his proof came down to looking at tubes and deciding what counted as contamination. He still insisted there was "no shade of uncertainty" in his results (p. 42), a confidence that took a hit when life appeared in his own protected infusions later that year (Strick, 2000, pp. 28–29).</p>
+    </section>
+
+    <!-- ===== Interactive 1: Tyndall's tray of tubes ===== -->
+    <section class="tray-wrap" aria-labelledby="tray-title">
+      <div class="tray-head">
+        <h3 id="tray-title">Try it: a tray of a hundred tubes</h3>
+        <div class="tray-controls">
+          <button class="btn primary" id="expose">Expose to air</button>
+          <button class="btn" id="reset" disabled>Reset</button>
+        </div>
       </div>
+      <div class="tray" id="tray" role="group" aria-label="One hundred test tubes"></div>
+      <div class="legend" aria-live="polite">
+        <span class="l-clear">Clear <b id="n-clear">100</b></span>
+        <span class="l-cloudy">Cloudy with bacteria <b id="n-cloudy">0</b></span>
+        <span class="l-pigment">Pigment bacteria <b id="n-pigment">0</b></span>
+        <span class="l-mold"><em>Penicillium</em> mat <b id="n-mold">0</b></span>
+      </div>
+      <div class="tube-note" id="tube-note" aria-live="polite">
+        <span class="kicker">Tyndall's setup</span>
+        To show that germs travel through the air unevenly, Tyndall exposed a tray of a hundred tubes of infusion and watched which ones came alive. Press <b>Expose to air</b>, then click any tube.
+      </div>
+      <p class="caption">Illustration based on Tyndall's description of his tray of one hundred tubes (Tyndall, 1876, §26, pp. 63–68). The outcomes are randomized each time and are not Tyndall's actual counts.</p>
+    </section>
+
+    <section class="prose">
+      <h2>A fight, not a cure</h2>
+      <p>Tyndall's explanation for the dying bacteria was physical, not chemical. He also described a "fight for existence" in which pigment-producing bacteria "appear to be uniformly victorious" over the mold (pp. 35, 66). What he recorded was a contest, not a cure.</p>
+    </section>
+
+    <!-- ===== Interactive 2: close reading ===== -->
+    <section class="reading" aria-labelledby="reading-title">
+      <h3 id="reading-title" class="sr-only" style="position:absolute;left:-9999px">Close reading</h3>
+      <blockquote>
+        "<button class="mark" data-note="layer">a thick tough layer</button>, which <button class="mark" data-note="must">must have</button> seriously <button class="mark" data-note="intercepted">intercepted the oxygen</button> <button class="mark" data-note="said">said to be necessary</button> to Bacterial life"
+        <span class="cite">Tyndall, 1876, p. 34. Click the highlighted phrases.</span>
+      </blockquote>
+      <div class="reading-note" id="reading-note" aria-live="polite">Each highlighted phrase shows something about how Tyndall understood what he was seeing.</div>
+    </section>
+
+    <section class="prose">
+      <p>Reading this as a prediction of antibiotic resistance would be anachronistic. But the first detailed record of <em>Penicillium</em> meeting bacteria is not a story of the mold simply winning. Sometimes the bacteria won, a possibility army doctors would rediscover in soldiers' wounds seventy years later.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Remedy, poison, or nuisance?</h2>
+      <p>Historians use the Greek word <em>pharmakon</em> for a substance that is both remedy and poison, depending on who uses it and for what. In Tyndall's lab the idea has to stretch: the mold was not poisoning people, it was poisoning the experiment, threatening the evidence his tubes were supposed to provide. He did think in medical terms, comparing his tubes to "a plague among a population" (p. 64), but in that picture microbes were the disease and mold was one more contaminant to explain. Timothy Mitchell's attention to nonhuman actors helps here (Mitchell, 2002): a loosened seal or an overlooked patch of mold could change what an experiment seemed to prove. In 1876, no one's purposes made <em>Penicillium</em> a remedy.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Why this setting matters</h2>
+      <p>This setting does not give penicillin an earlier discoverer. It shows another role the mold played before it was a medicine: a disruptive actor in a scientific argument. Turning <em>Penicillium</em> into a cure took more than noticing what it did. It took people who wanted a cure, and the networks the rest of this site follows.</p>
+    </section>
+
+    <section class="card sources-card">
+      <h2>Sources for this page</h2>
+      <ul>
+        <li>Hays, J. (2002). [Review of the book <em>Spreading germs: Disease theories and medical practice in Britain, 1865–1900</em>, by M. Worboys]. <em>Perspectives in Biology and Medicine</em>, 45(4), 620–622. <a href="https://doi.org/10.1353/pbm.2002.0071">https://doi.org/10.1353/pbm.2002.0071</a></li>
+        <li>Mitchell, T. (2002). Can the mosquito speak? In <em>Rule of experts: Egypt, techno-politics, modernity</em> (pp. 19–53). University of California Press.</li>
+        <li>Strick, J. E. (2000). <em>Sparks of life: Darwinism and the Victorian debates over spontaneous generation</em>. Harvard University Press.</li>
+        <li>Tyndall, J. (1876). The optical deportment of the atmosphere in relation to the phenomena of putrefaction and infection. <em>Philosophical Transactions of the Royal Society of London</em>, 166, 27–74. <a href="https://www.jstor.org/stable/109186">https://www.jstor.org/stable/109186</a></li>
+        <li>Worboys, M. (2000). <em>Spreading germs: Disease theories and medical practice in Britain, 1865–1900</em>. Cambridge University Press.</li>
+      </ul>
     </section>
 
     <nav class="pager">
@@ -56,5 +225,108 @@
 
   <footer class="site-footer">History 235 Final Project &middot; Penicillin</footer>
 
+  <script>
+    // ===== Interactive 1: tray of tubes =====
+    (function () {
+      var tray = document.getElementById('tray');
+      var note = document.getElementById('tube-note');
+      var exposeBtn = document.getElementById('expose');
+      var resetBtn = document.getElementById('reset');
+      var TOTAL = 100;
+      var timers = [];
+
+      var notes = {
+        clear: ['Stayed clear',
+          'No germs reached this tube. For Tyndall, every clear tube was evidence against spontaneous generation: no seed, no life.'],
+        cloudy: ['Cloudy with bacteria',
+          'Germs from the air landed here and multiplied. Tyndall compared the tray to "a plague among a population" (p. 64): some tubes are struck, their neighbors spared.'],
+        pigment: ['Pigment-producing bacteria',
+          'Colored bacteria took over. Where they met the mold, Tyndall wrote that they "appear to be uniformly victorious" (p. 66). The bacteria could win.'],
+        mold: ['<em>Penicillium</em> mat',
+          'Mold formed a layer on top, and the bacteria underneath weakened. Tyndall guessed the mat "must have seriously intercepted the oxygen" (p. 34). He saw a lid, not a medicine.']
+      };
+
+      function pick() {
+        var r = Math.random();
+        if (r < 0.30) return 'clear';
+        if (r < 0.72) return 'cloudy';
+        if (r < 0.84) return 'pigment';
+        return 'mold';
+      }
+
+      function count() {
+        ['clear', 'cloudy', 'pigment', 'mold'].forEach(function (k) {
+          var n = k === 'clear'
+            ? tray.querySelectorAll('.tube:not(.cloudy):not(.pigment):not(.mold)').length
+            : tray.querySelectorAll('.tube.' + k).length;
+          document.getElementById('n-' + k).textContent = n;
+        });
+      }
+
+      function show(tube) {
+        tray.querySelectorAll('.tube.selected').forEach(function (t) { t.classList.remove('selected'); });
+        tube.classList.add('selected');
+        var state = tube.dataset.state || 'clear';
+        if (!tube.dataset.exposed) {
+          note.innerHTML = '<span class="kicker">Not yet exposed</span>Press <b>Expose to air</b> to see what happens to this tube.';
+          return;
+        }
+        note.innerHTML = '<span class="kicker">Tube ' + tube.dataset.n + ': ' + notes[state][0] + '</span>' + notes[state][1];
+      }
+
+      for (var i = 1; i <= TOTAL; i++) {
+        var t = document.createElement('button');
+        t.className = 'tube';
+        t.dataset.n = i;
+        t.setAttribute('aria-label', 'Tube ' + i);
+        t.addEventListener('click', function () { show(this); });
+        tray.appendChild(t);
+      }
+
+      exposeBtn.addEventListener('click', function () {
+        exposeBtn.disabled = true;
+        var tubes = tray.querySelectorAll('.tube');
+        tubes.forEach(function (tube) {
+          var state = pick();
+          tube.dataset.state = state;
+          tube.dataset.exposed = '1';
+          if (state === 'clear') return;
+          timers.push(setTimeout(function () { tube.classList.add(state); count(); }, 200 + Math.random() * 3800));
+        });
+        timers.push(setTimeout(function () {
+          resetBtn.disabled = false;
+          note.innerHTML = '<span class="kicker">Done</span>The tubes came alive unevenly, just as Tyndall expected from germs carried in the air. Click any tube to see what it shows.';
+        }, 4200));
+      });
+
+      resetBtn.addEventListener('click', function () {
+        timers.forEach(clearTimeout); timers = [];
+        tray.querySelectorAll('.tube').forEach(function (t) {
+          t.className = 'tube'; delete t.dataset.state; delete t.dataset.exposed;
+        });
+        count();
+        resetBtn.disabled = true; exposeBtn.disabled = false;
+        note.innerHTML = '<span class="kicker">Tyndall\'s setup</span>To show that germs travel through the air unevenly, Tyndall exposed a tray of a hundred tubes of infusion and watched which ones came alive. Press <b>Expose to air</b>, then click any tube.';
+      });
+    })();
+
+    // ===== Interactive 2: close reading =====
+    (function () {
+      var out = document.getElementById('reading-note');
+      var notes = {
+        layer: '<b>"a thick tough layer"</b>: Tyndall describes the mold as a physical object, a mat or a lid. Nothing in the sentence suggests the mold makes a substance that acts on bacteria. That idea would not appear until Fleming named "penicillin" in 1929.',
+        must: '<b>"must have"</b>: a hedge. Tyndall did not test this explanation, he inferred it. For a scientist who claimed "no shade of uncertainty" in his results (p. 42), this is a quiet admission that he was guessing.',
+        intercepted: '<b>"intercepted the oxygen"</b>: the explanation is about suffocation, not poisoning. In Tyndall\'s picture the mold wins by blocking air, the way a lid would, which is why it looked like a nuisance rather than a cure.',
+        said: '<b>"said to be necessary"</b>: Tyndall leans on other people\'s claims about what bacteria need. He was a physicist working outside his specialty, and called himself "doubtful of my skill as a microscopist" (p. 36).'
+      };
+      document.querySelectorAll('.mark').forEach(function (m) {
+        m.addEventListener('click', function () {
+          document.querySelectorAll('.mark.active').forEach(function (x) { x.classList.remove('active'); });
+          m.classList.add('active');
+          out.innerHTML = notes[m.dataset.note];
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
