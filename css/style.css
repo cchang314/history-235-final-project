@@ -145,6 +145,7 @@ a { color: inherit; text-decoration: none; }
 .deco { pointer-events: none; }
 /* label is scaled down with the small dish, so enlarge it to match */
 .dish-label.bib-label { font-size: 52px; stroke-width: 9px; }
+.dish-label.dish-label-long { font-size: 25px; }
 .dish-body {
   opacity: .78;
   transform-box: fill-box;
