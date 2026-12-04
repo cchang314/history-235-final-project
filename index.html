@@ -211,7 +211,31 @@
     </div>
   </header>
 
+  <!-- ===== Intro: shown when you scroll down past the petri dishes ===== -->
+  <main class="home-intro" id="about">
+    <section class="thesis">
+      <p class="eyebrow">Our thesis</p>
+      <p>The time period and settings surrounding WWII transformed penicillin from a novel medicine into a mass-market miracle drug. Mass production, wartime praise, and the belief that its use came without consequences helped set the stage for postwar overuse and the rise of antibiotic-resistant bacteria.</p>
+    </section>
+
+    <section class="intro-text">
+      <h2>How did a miracle become a problem?</h2>
+      <p>Alexander Fleming warned in his 1945 Nobel lecture that careless use of penicillin could allow bacteria to become resistant. Today, antibiotic-resistant bacteria are one of medicine’s most serious threats.</p>
+      <p>We study penicillin across five settings, from London in 1876 to the battlefields and factories of World War II. Before the war, penicillin was a curiosity that no one could produce. During the war, it became a mass-produced miracle.</p>
+      <p>We argue that how people produced, praised, and used penicillin during this time period had a major impact on the world’s later use of antibiotics and helps explain why general antibiotic resistance followed.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">History 235 Final Project &middot; Penicillin</footer>
+
   <script>
+    // Give the top bar a solid background once you scroll past the petri dishes
+    const nav = document.querySelector('.site-nav');
+    const hero = document.querySelector('.hero');
+    const updateNav = () => nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - nav.offsetHeight);
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
     // Respect users who prefer reduced motion
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelector('.hero-bg').pauseAnimations();
